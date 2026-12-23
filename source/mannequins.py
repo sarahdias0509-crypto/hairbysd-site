@@ -36,15 +36,17 @@ part=nd.gaussian_filter(((sR<.62)&(lum(R)>85)&(abs(X)<.012)&(Y<.14)).astype(floa
 sol=(HM>.97)&nd.binary_erosion(HM>.9,iterations=10);ix=nd.distance_transform_edt(~sol,return_distances=False,return_indices=True)
 drop=(abs(X)>.107)&(abs(X)<.137)&(Y>.281)&(Y<.352);dk=(nd.gaussian_filter(np.clip((lum(R)-62)/45,0,1),.5)*nd.gaussian_filter(drop.astype(float),1))[...,None]
 near=(((HM>.0)|drop)&~sol&(Ar[...,0]>.97)&(Y<.7225))[...,None]
-hair=lambda F:np.where(near,F[ix[0],ix[1]],F)*(1-part)*(1-dk)+TP*part+R*dk
+nue=lambda F:np.where(near,F[ix[0],ix[1]],F)*(1-part)+TP*part
+hair=lambda F:nue(F)*(1-dk)+R*dk
+CH={}
 H=np.where(drop,1,HM)[...,None];ims=[]
 for n in('ruby','indien','spiruline','light'):
-    F,A=ld(n);ims.append(save(n,hair(F)*H+T*(1-H),A*H+Ar*(1-H)))
+    F,A=ld(n);CH[n]=nue(F),A;ims.append(save(n,hair(F)*H+T*(1-H),A*H+Ar*(1-H)))
 # botox : longs cheveux caramel, couleur prise sur ses cheveux d'origine
 F,A=ld('light');hb=((abs(X)>.1)&(abs(X)<.17)&(Y>.2)&(Y<.4))|((Y<.13)&(abs(X)<.1));hb&=ld('botox')[1][...,0]>.95
 l=lum(F);hh=(HM>.9)&(A[...,0]>.95)&(Y<.8);Lh=np.sort(Lb[hb]);oh=np.argsort(Lb[hb]);Ch=nd.gaussian_filter1d(B[hb][oh],len(oh)/90,axis=0)
 a0,a1=np.percentile(l[hh],[3,97]);b0,b1=np.percentile(Lh,[22,97]);L2=np.clip(b0+(l-a0)/(a1-a0)*(b1-b0),12,235);C=np.stack([np.interp(L2,Lh[::200],Ch[::200,i]) for i in range(3)],-1)
-ims.insert(1,save('botox',hair(C)*H+T*(1-H),A))
+ims.insert(1,save('botox',hair(C)*H+T*(1-H),A));CH['botox']=nue(C),A
 for n in('extensions','brushing'):
     F,A=ld(n);E,_=ld('extensions');s=(E.max(-1)-E.min(-1))/(E.max(-1)+1);LE=lum(E)
     lim=np.where(Y<.36,.125,np.where(Y<.45,.135,.185))
@@ -58,3 +60,5 @@ for i,im in enumerate(ims):
     q=im.resize((290,520));s.paste(q,(i*290,0),q);q=im.crop((160,40,660,1040)).resize((500,1000));
     if i in(0,1,3,5):j=(0,1,3,5).index(i);s.paste(q,(j*505,540),q)
 s.save('/tmp/apercu-mannequins.png')
+
+exec(open('source/relief.py').read())

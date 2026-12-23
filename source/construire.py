@@ -5,18 +5,8 @@ S='source/images/';I='anciennes-versions/muses/img/';J='source/mannequins/'
 src=open('anciennes-versions/muses/index.html').read();luxe=open('anciennes-versions/luxe/index.html').read()
 uri=lambda p,m:f'data:image/{m};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 IMG={'v-'+n:uri(J+'v-'+n+'.webp','webp') for n in 'indien botox ruby extensions spiruline light brushing'.split()}
-IMG|={n:uri(J+n+'.webp','webp') for n in 'indien botox ruby spiruline light'.split()}|{'map-ruby':uri(I+'map-ruby.webp','webp')}
-muse=src[src.index('const pics='):src.index('const front=velvet')]
-def R(a,b):
-    global muse
-    assert muse.count(a)==1,a;muse=muse.replace(a,b)
-R('uniform float t,c,q;','uniform float t,c,q,on;uniform vec3 ca,cb;')
-R(' float w=1.-m*',"""
- if(on>.5){float l=dot(k.rgb,vec3(.33))/max(k.a,.01),g=l/.40;float st=.85*smoothstep(.28,.78,ns(u.x*58.+ns(p.y*4.)*1.3)*.5+ns(u.x*170.+ns(p.y*3.+5.)*1.5)*.5);vec3 b=mix(ca,cb,st*smoothstep(.06,.24,p.y));vec3 h=b*(.30+.74*g)+vec3(1.,.93,.84)*pow(clamp(l-.52,0.,1.),1.4)*.55;k.rgb=mix(k.rgb,min(h,vec3(1.))*k.a,m);}
- float w=1.-m*""") if ' float w=1.-m*' in muse else R('float w=1.-m*',"""if(on>.5){float l=dot(k.rgb,vec3(.33))/max(k.a,.01),g=l/.40;float st=.85*smoothstep(.28,.78,ns(u.x*58.+ns(p.y*4.)*1.3)*.5+ns(u.x*170.+ns(p.y*3.+5.)*1.5)*.5);vec3 b=mix(ca,cb,st*smoothstep(.06,.24,p.y));vec3 h=b*(.30+.74*g)+vec3(1.,.93,.84)*pow(clamp(l-.52,0.,1.),1.4)*.55;k.rgb=mix(k.rgb,min(h,vec3(1.))*k.a,m);}
- float w=1.-m*""")
-R("cut(){}}}","cut(){},tint(){}}}")
-R("rdy=1;wake()},","rdy=1;wake()},tint(a,b){gl.uniform1f(U('on'),a?1:0);if(a){gl.uniform3fv(U('ca'),a);gl.uniform3fv(U('cb'),b)}wake()},")
+IMG|={n:uri(J+n+'.webp','webp') for n in 'corps ch-indien ch-botox ch-ruby ch-spiruline ch-light'.split()}
+muse='const REL='+open(J+'relief.json').read()+';\n'+open('source/volume.js').read()
 T=luxe[luxe.index("const T=["):luxe.index("$('list').innerHTML")]
 lst=luxe[luxe.index("$('list').innerHTML"):luxe.index("const E=[")]
 form=luxe[luxe.index('<div class="duo">'):luxe.index('<a class="b" href="https://www.instagram')]
@@ -138,8 +128,8 @@ const paint=now=>{const e=!m,f=F[SH[s][0]];$('co').hidden=!e;$('lw').hidden=!e&&
   if($('ds').dataset.f!==SH[s][0]){$('ds').dataset.f=SH[s][0];$('ds').innerHTML=sw(SH[s][0])}[...$('ds').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));press($('fa'),Object.keys(F).indexOf(SH[s][0]));DV.tint(SH[s][2],SH[s][3]);DV.cut(.55+l/5*.302,now)}
  else{$('dn').textContent=m.n;$('dp').textContent=(m.p[q]??m.p[0])+' CHF';$('dd').innerHTML=m.t+(OF&&m.u==='lissage'?'<br><span class="ofl">Offre du 20 au 28 décembre : 50 CHF déduits du prix affiché, le jour de ton rendez-vous.</span>':'');$('db').href=C+m.u;$('db').textContent='Réserver ce rendez-vous';$('df').textContent='Acompte de 20 CHF (payé 21 € par carte), déduit du prix final.';DV.tint();DV.cut(m.p[1]?CUT[q]:CUT[3],now)}
  const o=e?'e':'m';if($('lo').dataset.o!==o){$('lo').dataset.o=o;$('lo').innerHTML=e?[45,50,55,60,65,70].map((c,i)=>`<button data-l="${i}">${c} cm</button>`).join(''):L.map((n,i)=>`<button data-l="${i}">${n}<small>${H[i]}</small></button>`).join('')}press($('lo'),e?l:q);
- const k=e?'light':m.k;if(shown!==k){shown=k;DV.show(k,e?'ruby':m.z)}};
-const open=()=>{paint(1);DV.reset?.();if(!D.open)D.showModal();D.scrollTop=0};
+ const k=e?'light':m.k;if(shown!==k){shown=k;DV.show(k)}};
+const open=()=>{paint(1);DV.reset();if(!D.open)D.showModal();D.scrollTop=0};
 document.onclick=e=>{const b=e.target.closest('button');if(e.target===D||b?.id==='x')return D.close();if(!b)return;const d=b.dataset;
  if(d.f){m=null;s=F[d.f].d;open()}else if(d.m){m=M[d.m];q=m.k==='spiruline'?2:3;open()}else if(d.s){m=null;s=+d.s;D.open?paint():open()}else if(d.d){s=+d.d;paint()}else if(d.l){m?q=+d.l:l=+d.l;paint()}else if(b.id==='go'){m=null;open()}};
 @T@@LST@
