@@ -32,6 +32,14 @@ def save(n,F,A):
     im.crop((0,0,820,1064)).resize((540,701),1).save(O+'v-'+n+'.webp',quality=86,method=5);return im
 R,Ar=ld('ruby');T=tan(R,(HM<.1)&(Ar[...,0]>.9));st=nd.gaussian_filter(stand.astype(float),1)[...,None];T=T*(1-st)+R*st
 sR=(R.max(-1)-R.min(-1))/(R.max(-1)+1);jw=nd.gaussian_filter(((abs(X)>.097)&(abs(X)<.14)&(Y>.262)&(Y<.283)&((sR>.33)|(lum(R)<70))).astype(float),.8)[...,None];T=T*(1-jw)+R*jw
+# essai : visage lisse, sans yeux, bouche ni nez
+def lisse(F):
+    dx=abs(xx-409.);lim=np.interp(yy[:,0],[122,132,150,170,200,235,290,350,420,434],[0,26,62,84,107,120,122,101,64,20])[:,None]
+    M=(dx<lim)&(yy<434);jo=(yy>300)&(yy<345)&(dx>78)&(dx<100);c=np.median(F[jo],0)
+    f=c*(1.08-.20*((xx-409)/128.)**2-.05*((yy-270)/150.)**2)[...,None]
+    e=np.hypot((xx-396)/40.,(yy-225)/72.);gl=(.34*np.exp(-e**2*1.1)+.05*np.exp(-((xx-409)/45.)**2/2-((yy-400)/16.)**2/2))[...,None];f=f*(1-gl)+np.array([255,234,208])*gl
+    z=nd.gaussian_filter(M.astype(float),4.5)[...,None];return F*(1-z)+f*z
+T=lisse(T)
 part=nd.gaussian_filter(((sR<.62)&(lum(R)>85)&(abs(X)<.012)&(Y<.14)).astype(float),1)[...,None];TP=np.array([176,122,76.])
 sol=(HM>.97)&nd.binary_erosion(HM>.9,iterations=10);ix=nd.distance_transform_edt(~sol,return_distances=False,return_indices=True)
 drop=(abs(X)>.107)&(abs(X)<.137)&(Y>.281)&(Y<.352);dk=(nd.gaussian_filter(np.clip((lum(R)-62)/45,0,1),.5)*nd.gaussian_filter(drop.astype(float),1))[...,None]
@@ -54,7 +62,7 @@ for n in('extensions','brushing'):
     k|=face;k[lips]=1;k&=~((abs(X)>.103)&(Y>.268)&(Y<.35))
     m=nd.binary_opening(k,iterations=1);lab,c=nd.label(m);sz=nd.sum(m,lab,range(1,c+1));m=np.isin(lab,1+np.flatnonzero(sz>500));m=nd.binary_dilation(nd.binary_fill_holes(nd.binary_closing(m,iterations=4)),iterations=2)
     k=nd.gaussian_filter(m.astype(float),1.6)[...,None]*(~stand)[...,None]
-    ims.append(save(n,tan(F,m)*k+F*(1-k),A))
+    ims.append(save(n,lisse(tan(F,m)*k+F*(1-k)),A))
 s=Image.new('RGB',(2030,1560),(250,226,222))
 for i,im in enumerate(ims):
     q=im.resize((290,520));s.paste(q,(i*290,0),q);q=im.crop((160,40,660,1040)).resize((500,1000));

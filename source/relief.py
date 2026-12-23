@@ -35,7 +35,7 @@ bos=lambda x0,y0,sx,sy:np.exp(-((dx-x0)/sx)**2/2-((yy-y0)/sy)**2/2)
 # paraboles : pente finie au bord, donc ni etirement ni pli quand elle tourne
 tete=np.maximum(118*(1-(dx/165)**2-((yy-290)/250)**2),-25)
 nez=26*np.exp(-(dx/16)**2/2)*ss(228,325,yy)*(1-ss(332,352,yy))
-tete+=nez-10*(bos(-57,262,30,16)+bos(57,262,30,16))+9*bos(0,380,30,15)+8*bos(0,432,30,16)
+tete+=6*bos(0,425,34,18)  # sans visage : ovale lisse
 torse=ss(565,690,yy);RC=np.maximum(nd.gaussian_filter1d(rb,6)[:,None]+3,80);AC=75+35*torse;ZC=-10+5*torse
 tronc=ZC+AC*np.clip(1-(dx/RC)**2,-.6,1)
 mach=452-75*np.clip(abs(dx)/113,0,1.3)**2.6;k=ss(-14,58,yy-mach)
