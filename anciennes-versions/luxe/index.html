@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hair by SD Genève</title>
+<meta name="claude:search" content="Site vitrine d'un studio de coiffure à Genève, dans un style luxe sobre : fond crème, bordeaux, grands gros plans de cheveux et fines touches léopard. On consulte les tarifs par longueur, on calcule le prix de ses extensions et on réserve en ligne.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--cream:#fbf3f1;--sand:#f1e2dd;--wine:#4a0a1b;--ink:#35101a;--soft:#7a525b;--line:#dcc3bf;--d:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;--s:Figtree,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 var(--s);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--d);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,70px);line-height:1.08}h2{font-size:clamp(34px,4vw,54px);line-height:1.1}h3{font-size:25px;line-height:1.25}
+:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.w{max-width:1240px;margin:auto;padding-inline:max(22px,5vw)}section{padding-block:clamp(76px,11vw,160px)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 34px;background:var(--wine);color:#fff7f3;font:500 16px/1.2 var(--s);text-decoration:none;text-align:center}
+.b:hover{background:#6d1229}.t{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:7px;text-decoration-thickness:1px}.t:hover{color:#8d1434}
+.p{color:var(--soft);max-width:36em}
+.leo{background:url(img/leo-h.jpg) center/auto 70px}
+nav{position:sticky;top:0;z-index:9;background:var(--cream);display:flex;align-items:center;gap:34px;padding:12px max(22px,5vw)}
+nav a{text-decoration:none;font-size:16px;padding:12px 0;white-space:nowrap}nav a:hover{color:#8d1434}nav .lg{margin-right:auto;font:500 28px/1.2 var(--d)}nav .b:hover{color:#fff}
+.hero{display:grid;grid-template-columns:1fr minmax(0,46%);min-height:min(780px,calc(100svh - 78px));padding:0}
+.hero>div:first-child{align-self:center;padding:56px 5vw 72px max(22px,5vw)}.hero p{margin:26px 0 38px;font-size:18px}
+.act{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center}
+.pic{position:relative;min-height:460px;background:#5b1426 url(img/ondule.jpg) 0 40%/cover;border-left:0}
+.pic::before{content:"";position:absolute;inset:0 auto 0 -26px;width:26px;background:url(img/leo-v.jpg) center/70px auto}
+.menu{display:grid;grid-template-columns:minmax(0,34%) 1fr;gap:clamp(36px,7vw,110px);align-items:start}
+.menu figure{margin:0;position:sticky;top:110px}.menu figure img{width:100%;aspect-ratio:146/215;object-fit:cover}
+.menu h2{margin-bottom:12px}.list{margin-top:34px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:baseline;gap:16px;padding:22px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary h3{flex:1;font-size:clamp(23px,2.5vw,31px)}summary span{color:var(--soft);white-space:nowrap}summary::after{content:"+";font:400 26px/1 var(--s);width:20px;text-align:center;color:var(--wine)}[open]>summary::after{content:"–"}summary:hover h3{color:#8d1434}
+.in{padding:0 0 30px}.in>p{color:var(--soft);margin-bottom:14px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:12px 0}.r small{font-size:15px;color:var(--soft);margin-left:8px;white-space:nowrap}.r b{font-weight:500}.r>span{font-weight:600;font-variant-numeric:tabular-nums}
+.r dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.r dt{font-size:14px;color:var(--soft)}.r dd{font-weight:600}
+#extensions{background:var(--sand)}.ex{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,8vw,130px);align-items:end;margin-top:52px}
+fieldset{border:0;margin:0 0 38px;padding:0}legend{font:400 23px/1.2 var(--d);padding:0;margin-bottom:16px}
+.o{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.o.six{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.o label{position:relative;cursor:pointer;text-align:center;font-size:16px}.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.o img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:8px}.o input:checked+img{outline:2px solid var(--wine);outline-offset:4px}
+.six span{display:grid;place-items:center;min-height:52px;border:1px solid #c9a8a4}.six input:checked+span{background:var(--wine);color:#fff7f3;border-color:var(--wine)}.o input:focus-visible+*{outline:3px solid #b4506a;outline-offset:4px}
+.pr{font:400 clamp(58px,7vw,92px)/1 var(--d);margin-bottom:12px;white-space:nowrap}.tot .b{width:100%;margin:26px 0 16px}.tot small{font-size:15px;color:var(--soft);display:block}
+#formations{background:var(--wine);color:#fbeee9;padding-top:0}#formations .leo{height:30px;margin-bottom:clamp(76px,10vw,140px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,120px);margin:56px 0 48px}.duo h3{font-size:30px}.duo p{margin-top:16px;color:#ecd2cb}.duo .pp{font-size:20px;color:#fff}#formations .b{background:#fbeee9;color:var(--wine)}#formations .b:hover{background:#fff}#formations :focus-visible{outline-color:#fff}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,72px);margin:50px 0 80px}.st p{margin-top:12px;color:var(--soft)}
+.end{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,8vw,120px);border-top:1px solid var(--line);padding-top:52px}.end li{margin-top:12px;color:var(--soft)}.end .b{margin-top:32px}.end dt{font-size:15px;color:var(--soft)}.end dd{font:400 23px/1.35 var(--d);margin-bottom:18px}
+footer{text-align:center;padding:64px 20px 48px;font-size:14px;color:#dcb9b1;background:#2b030b}footer img{width:min(380px,76vw);margin:0 auto 26px}
+@media(max-width:900px){nav a:not(.lg,.b){display:none}nav .b{min-height:46px;padding:10px 22px}.hero{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;min-height:52svh}.pic::before{inset:auto 0 -20px;width:auto;height:20px;background:url(img/leo-h.jpg) center/auto 60px}.hero>div:first-child{padding:48px 22px 24px}.menu,.ex,.duo,.st,.end{grid-template-columns:1fr}.menu figure{position:static}.menu figure img{aspect-ratio:5/4}.st{margin-bottom:56px}}
+@media(max-width:560px){.o.six{grid-template-columns:repeat(3,minmax(0,1fr))}.act .b{width:100%}.r dt{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<nav aria-label="Menu"><a class="lg" href="#accueil">Hair by SD</a><a href="#prestations">Prestations</a><a href="#extensions">Extensions</a><a href="#formations">Formations</a><a class="b" href="#reserver">Réserver</a></nav>
+<main>
+<section class="hero" id="accueil"><div><h1>Lissages, soins et extensions à Genève</h1><p class="p">Des cheveux lisses, brillants, nourris. Choisis ta prestation, prends ton créneau en ligne, et ton rendez-vous est confirmé tout de suite.</p><div class="act"><a class="b" href="#prestations">Choisir ma prestation</a><a class="t" href="#extensions">Prix de mes extensions</a></div></div><div class="pic" role="img" aria-label="Gros plan sur des cheveux ondulés, châtain à miel, sur fond bordeaux"></div></section>
+<section id="prestations"><div class="w menu"><figure><img src="img/ruby.jpg" alt="Gros plan sur des cheveux lisses rouge profond"></figure><div><h2>Prestations</h2><p class="p">Prix en francs suisses. Courts : à la mâchoire. Mi-longs : aux épaules. Longs : à la poitrine. Extra-longs : sous la poitrine.</p><div class="list" id="list"></div></div></div></section>
+<section id="extensions"><div class="w"><h2>Le prix de tes extensions</h2><p class="p" style="margin-top:14px">Weft ou medusa weft, 200 g de cheveux, pose incluse.</p><div class="ex"><div><fieldset><legend>Couleur</legend><div class="o" id="co"></div></fieldset><fieldset style="margin:0"><legend>Longueur en cm</legend><div class="o six" id="lo"></div></fieldset></div><div class="tot"><div aria-live="polite"><p class="pr" id="pr"></p><p id="de"></p></div><a class="b" href="https://calendly.com/hairbysd-lissage-extension-geneve/extensions-weft-medusa-weft-meches-incluses">Réserver mes extensions</a><small>Pose : 1 h. Acompte de 270 € (environ 250 CHF), déduit du prix final.</small></div></div></div></section>
+<section id="formations"><div class="leo"></div><div class="w"><h2>Formations</h2><div class="duo"><div><h3>Extensions de cheveux</h3><p class="pp">2 jours, 1000 CHF</p><p>Tape-in (bandes adhésives), Genius weft (pose avec anneaux) et Medusa weft : la pose, la dépose, la remontée et les conseils d'entretien.</p><p>Inclus : manuel, démonstration sur modèle, liste de fournisseurs, suivi après la formation et attestation.</p></div><div><h3>Lissages et soins botox</h3><p class="pp">2 jours, 1200 CHF</p><p>Toutes les techniques, pour tous types de cheveux : le diagnostic, le choix des produits et des protocoles, des prestations sûres et durables.</p><p>Inclus : manuel, démonstration sur modèle, liste de produits et fournisseurs, suivi après la formation et attestation.</p></div></div><a class="b" href="https://www.instagram.com/hairbysd/">Choisir mes dates sur Instagram</a></div></section>
+<section id="reserver"><div class="w"><h2>Réserver</h2><ol class="st"><li><h3>Ta prestation</h3><p>Choisis ton soin et regarde le prix selon ta longueur.</p></li><li><h3>Ton créneau</h3><p>Prends le jour et l'heure qui t'arrangent, et précise ta longueur et tes envies.</p></li><li><h3>Ton acompte</h3><p>20 €, ou 270 € (environ 250 CHF) pour des extensions avec mèches. Il est déduit du prix final.</p></li></ol><div class="end"><div><h3>Bon à savoir</h3><ul><li>Tu reçois un e-mail de confirmation dès la réservation.</li><li>En cas d'empêchement, préviens-moi au moins 48 h à l'avance.</li><li>Je fais uniquement des couleurs unies, ni décoloration ni balayage.</li></ul><a class="b" href="https://calendly.com/hairbysd-lissage-extension-geneve">Voir mes disponibilités</a></div><dl><dt>Horaires</dt><dd>7 jours sur 7, de 10 h à 22 h</dd><dt>Ville</dt><dd>Genève</dd><dt>Instagram et TikTok</dt><dd>Hairbysd</dd></dl></div></div></section>
+</main><footer><img src="img/logo.webp" alt="Hair by SD">Images d'illustration</footer>
+<script>{
+const $=i=>document.getElementById(i),C='https://calendly.com/hairbysd-lissage-extension-geneve/',L=['Courts','Mi-longs','Longs','Extra-longs'];
+const T=[['Lissages','dès 180','lissage','Compte environ 4 h pour chaque lissage.',[['Lissage indien','',[180,200,230,250]],['Lissage spiruline','',[200,230,260,280]],['Lissage Ruby','',[220,250,280,300]],['Lissage racine + botox longueurs','',[200,200,250,250]]]],
+['Soins botox','dès 120','soin','',[['Botox spiruline','3 h',120],['Botox lissant','3 h 30',150],['Coupe fourche','',20],['Égalisation des pointes','','Offert']]],
+['Soin SOS','120','soin-sos','',[['Soin SOS','2 h',120]]],
+['Couleurs','dès 60','couleur-unie','',[['Couleur racine','1 h 30',60],['Couleur toutes longueurs','',[60,80,100]]]],
+['Brushing','dès 40','brushing','',[['Sans extensions','1 h',40],['Avec extensions','1 h',50]]],
+['Pose et dépose weft','dès 20','pose-depose-weft-medusa-weft','Weft et medusa weft, pour les cheveux que tu as déjà. « Extérieur » : mèches achetées ou posées ailleurs. Dépose et repose : 1 h 30.',[['Pose','1 h',80],['Dépose','20 min',20],['Pose (extérieur)','1 h',120],['Dépose (extérieur)','20 min',30],['Boucles, wavy ou lisse','','Offert'],['Devis','20 min',20]]],
+['Pose et dépose tape-ins','dès 20','pose-depose-tape-ins','Pour les cheveux que tu as déjà.',[['Pose','1 h 30',100],['Dépose','45 min',30],['Lavage et soin','',50],['Pose (extérieur)','1 h 30',120],['Dépose (extérieur)','45 min',50],['Boucles, wavy ou lisse','','Offert'],['Devis','20 min',20]]]];
+$('list').innerHTML=T.map(([t,f,u,i,r],k)=>`<details name="p"${k?'':' open'}><summary><h3>${t}</h3><span>${f} CHF</span></summary><div class="in">${i?`<p>${i}</p>`:''}${r.map(([n,d,p])=>`<div class="r"><b>${n}${d?`<small>${d}</small>`:''}</b>${Array.isArray(p)?`<dl>${p.map((v,j)=>`<div><dt>${L[j]}</dt><dd>${v}</dd></div>`).join('')}</dl>`:`<span>${p}</span>`}</div>`).join('')}<a class="t" href="${C+u}">Prendre rendez-vous</a></div></details>`).join('');
+const E=[['Dark','dark',[480,510,550,590,620,650]],['Light','light',[530,550,580,620,650,680]],['Ombré','ombre',[550,580,610,650,680,710]]];
+$('co').innerHTML=E.map((e,i)=>`<label><input type="radio" name="c" id="c${i}" value="${i}"${i==2?' checked':''}><img src="img/${e[1]}.jpg" alt="">${e[0]}</label>`).join('');
+$('lo').innerHTML=[45,50,55,60,65,70].map((l,i)=>`<label><input type="radio" name="l" id="l${i}" value="${i}"${i==3?' checked':''}><span>${l}</span></label>`).join('');
+const v=n=>+document.querySelector(`[name=${n}]:checked`).value,up=()=>{const c=v('c'),l=v('l');$('pr').textContent=E[c][2][l]+' CHF';$('de').textContent=`${E[c][0]}, ${45+l*5} cm, pose incluse`};
+$('co').onchange=$('lo').onchange=up;const h=window.claude?.hot,go=d=>{if(d?.c>=0){$('c'+d.c).checked=true;$('l'+d.l).checked=true}up()};h?.snapshot?.(()=>({c:v('c'),l:v('l')}));h?.ready?h.ready(go):go();
+}</script></body></html>

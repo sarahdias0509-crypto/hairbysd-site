@@ -1,0 +1,6 @@
+.env*
+node_modules/
+__pycache__/
+*.onnx
+photos-teintes/
+.DS_Store
