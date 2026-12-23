@@ -102,13 +102,13 @@ dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:min
 .tx .b{width:100%;margin:22px 0 10px}.fine{font-size:14px;color:var(--soft)}[hidden]{display:none!important}
 #x{position:absolute;z-index:4;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--sand);font-size:24px;cursor:pointer}
 @media(max-width:980px){.shop{grid-template-columns:1fr;padding-top:12px}.vit{margin-inline:10px}}
-@media(max-width:860px){html{scroll-padding-top:120px}nav{flex-wrap:wrap;gap:0;padding-block:8px 2px}nav .lg img{height:52px}nav .b{min-height:44px;padding:8px 22px}nav::before{content:"";order:1;flex:0 0 100%}nav a:not(.lg,.b){order:1;flex:1 1 auto;text-align:center;font-size:clamp(13px,3.9vw,15px);font-weight:500;color:var(--wine);padding:11px 2px}.duo,.st,.end{grid-template-columns:1fr}}
+@media(max-width:860px){html{scroll-padding-top:120px}nav{flex-wrap:wrap;gap:0;padding:8px 12px 2px}nav .lg img{height:52px}nav .b{min-height:44px;padding:8px 22px}nav::before{content:"";order:1;flex:0 0 100%}nav a:not(.lg,.b){order:1;flex:1 1 auto;text-align:center;font-size:clamp(12px,3.6vw,15px);font-weight:500;color:var(--wine);padding:12px 0}.duo,.st,.end{grid-template-columns:1fr}}
 @media(max-width:680px){.wall{padding:24px 18px;text-align:center}.lg img{height:54px}.sign img{max-width:310px}.vit{padding:8px;margin-inline:0}.sh{padding-inline:4px}.sh.q{--n:2!important}.m span{width:calc(100% + 8px);margin-inline:-4px;font-size:14px}.m b{font-size:14px}.rail{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.rail::after{right:auto;width:1140px}.k{flex:0 0 37px}.k i{height:150px}
 .fi{grid-template-columns:1fr}.look{position:sticky;top:0;z-index:3;min-height:0;height:min(40vh,360px)}#x{position:fixed;top:24px;right:24px}.look::after{height:58px}.v{bottom:40px;height:calc(100% - 52px)}.tip{bottom:8px}.sw{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.sw{--sh:120px}.r dt{font-size:13px}.tx .ch button{flex:1 0 28%}}
 @media(prefers-reduced-motion:reduce){.door{display:none}.m img{transition:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<nav aria-label="Menu"><a class="lg" href="#accueil"><img src="@LOGC@" alt="Hair by SD, accueil" width="921" height="421"></a><a href="#extensions">Extensions</a><a href="#lissages">Lissages</a><a href="#botox">Soins botox</a><a href="#formations">Formations</a><a class="b" href="#reserver">Réserver</a></nav>
+<nav aria-label="Menu"><a class="lg" href="#accueil"><img src="@LOGC@" alt="Hair by SD, accueil" width="921" height="421"></a><a href="#extensions">Extensions</a><a href="#lissages">Lissages</a><a href="#botox">Soins botox</a><a href="#couleurs">Couleurs</a><a href="#formations">Formations</a><a class="b" href="#reserver">Réserver</a></nav>
 <main>
 <section class="shop" id="accueil"><div class="wall pan"><h1 class="sign"><img src="@LOGC@" alt="Hair by SD" width="921" height="421"></h1><h2>Extensions, lissages et soins botox à Genève</h2><p class="p">Touche un mannequin pour choisir ta couleur et ta longueur.</p><button class="b" id="go">Choisir mes extensions</button><a class="t" href="#prestations">Voir tous les tarifs</a></div>
 <div class="vit" id="extensions"><div class="in"><div class="sh" id="s1" style="--n:3;--h:clamp(150px,20vw,290px)"></div><div class="sh q" id="s2" style="--n:4;--h:clamp(150px,15vw,215px)"></div><div class="rail" id="rail" aria-label="Les 30 teintes d'extensions"></div></div><div class="door l"></div><div class="door r"></div></div></section>
@@ -143,7 +143,7 @@ const open=()=>{paint(1);DV.reset?.();if(!D.open)D.showModal();D.scrollTop=0};
 document.onclick=e=>{const b=e.target.closest('button');if(e.target===D||b?.id==='x')return D.close();if(!b)return;const d=b.dataset;
  if(d.f){m=null;s=F[d.f].d;open()}else if(d.m){m=M[d.m];q=m.k==='spiruline'?2:3;open()}else if(d.s){m=null;s=+d.s;D.open?paint():open()}else if(d.d){s=+d.d;paint()}else if(d.l){m?q=+d.l:l=+d.l;paint()}else if(b.id==='go'){m=null;open()}};
 @T@@LST@
-const DT=[...$('list').querySelectorAll('details')].slice(0,2);DT[0].id='lissages';DT[1].id='botox';
+const DT=[...$('list').querySelectorAll('details')].filter(d=>d.id=({'Lissages':'lissages','Soins botox':'botox','Couleurs':'couleurs'})[d.querySelector('h3').textContent.trim()]||'');
 const vl=h=>{const t=DT.find(d=>'#'+d.id===h);if(t)DT.forEach(d=>d.open=d===t);return t};addEventListener('hashchange',()=>vl(location.hash)?.scrollIntoView());vl(location.hash)?.scrollIntoView();
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>vl(a.hash)));
 }</script></body></html>'''
