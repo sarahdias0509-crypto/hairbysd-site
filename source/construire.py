@@ -24,7 +24,8 @@ resa=luxe[luxe.index('<ol class="st">'):luxe.index('</section>\n</main>')]
 html='''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hair by SD Genève</title>
-<meta name="claude:search" content="Site d'un studio de coiffure à Genève présenté comme une boutique : murs crème moulurés et vitrine dorée éclairée avec mannequins et mèches suspendues. On touche un mannequin, on choisit parmi 30 teintes photographiées, sur 60 disponibles au salon, et une longueur ; le prix s'affiche, avec devis sur place pour les blonds et ombrés.">
+<meta name="description" content="Hair by SD à Genève : extensions weft et medusa weft, lissages, soins botox et formations. Choisis ta teinte et ta longueur, regarde le prix et réserve en ligne.">
+<meta property="og:title" content="Hair by SD Genève"><meta property="og:description" content="Extensions, lissages et soins botox à Genève. Prix et réservation en ligne.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--nu:url(@NU@);--ce:url(@CER@);--wall:#fdf7f2;--sand:#fae7e5;--gl:linear-gradient(105deg,#2b0610,#7c1230 24%,#b01c48 42%,#6a0f29 60%,#3a0815 78%,#8d1638);--wine:#5a0f22;--ink:#3a1219;--soft:#7a555a;--line:#ecc9c6;--d:Cinzel,Optima,Georgia,serif;--sc:'Pinyon Script','Snell Roundhand',cursive;--s:Figtree,"Helvetica Neue",Arial,sans-serif;--or:linear-gradient(100deg,#f3c3cb,#fbdfe3 22%,#f1bcc6 45%,#fadbe0 68%,#f0b9c3)}
@@ -74,6 +75,8 @@ nav a{text-decoration:none;font-size:16px;padding:11px 0;white-space:nowrap}nav 
 .sw button{padding:0;border:0;background:none;cursor:pointer;font-size:16px;font-weight:500;line-height:1.2}
 .sw i{border-radius:12px;display:block;height:var(--sh,150px);margin-bottom:9px;background:var(--nu) var(--x) 0/3000% 100%}
 .sw button:hover i{box-shadow:0 0 0 2px var(--sand),0 0 0 4px #b01c48}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--wall),0 0 0 5px var(--wine)}
+/* offre */
+.of{text-align:center;padding-block:clamp(48px,6vw,80px) clamp(62px,7vw,94px)}.of .am{font:600 clamp(44px,6vw,72px)/1.1 var(--d);color:#97193c}.of .sc{font:400 clamp(38px,4.4vw,58px)/1.15 var(--sc);color:#97193c}.of .p{max-width:56ch;margin:14px auto 24px}.ofl{color:#97193c!important;font-weight:600}
 /* prestations */
 .menu{max-width:900px}.menu .p{margin-top:12px}.list{margin-top:34px}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
@@ -108,6 +111,7 @@ dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:min
 <main>
 <section class="shop" id="accueil"><div class="wall pan"><h1 class="sign"><img src="@LOGC@" alt="Hair by SD" width="921" height="421"></h1><h2>Extensions, lissages et soins botox à Genève</h2><p class="p">Touche un mannequin pour choisir ta couleur et ta longueur.</p><button class="b" id="go">Choisir mes extensions</button><a class="t" href="#prestations">Voir tous les tarifs</a></div>
 <div class="vit"><div class="in"><div class="sh" id="s1" style="--n:3;--h:clamp(150px,20vw,290px)"></div><div class="sh q" id="s2" style="--n:4;--h:clamp(150px,15vw,215px)"></div><div class="rail" id="rail" aria-label="Les 30 teintes d'extensions"></div></div><div class="door l"></div><div class="door r"></div></div></section>
+<section class="of" id="offre" hidden><div class="w"><h2 class="am" style="background:none;-webkit-text-fill-color:currentColor;margin-inline:auto">−50 CHF</h2><p class="sc">sur ton lissage</p><p class="p">Pour tout rendez-vous pris entre le 20 et le 28 décembre. Toute longueur, toute épaisseur, tout type de cheveux. Acompte obligatoire à la réservation.</p><a class="b" href="https://calendly.com/hairbysd-lissage-extension-geneve/lissage">Réserver mon lissage</a></div></section>
 <section class="soix" id="extensions"><div class="w"><img class="ce" src="@CER@" alt=""><h2 style="width:auto">60 teintes d'extensions</h2><p class="sc">disponibles sur place</p></div></section>
 <section id="prestations"><div class="w"><div class="menu"><h2>Tarifs</h2><p class="p">Prix en francs suisses. Courts : à la mâchoire. Mi-longs : aux épaules. Longs : à la poitrine. Extra-longs : sous la poitrine.</p><div class="list" id="list"></div></div></div></section>
 <section id="formations"><div class="w"><h2>Formations</h2>@FORM@<a class="b" href="https://www.instagram.com/hairbysd/">Choisir mes dates sur Instagram</a></div></section>
@@ -124,13 +128,14 @@ $('s1').innerHTML=Object.entries(F).map(([k,f])=>`<button class="m" data-f="${k}
 $('s2').innerHTML=M.map((m,i)=>`<button class="m" data-m="${i}">${ph(m.k)}<span><b>${m.n}</b>${m.p[1]?'Dès ':''}${m.p[0]} CHF</span></button>`).join('');
 $('rail').innerHTML=SH.map((s,i)=>`<button class="k" data-s="${i}" style="${x(i)}" aria-label="Teinte ${s[1]}"><i></i></button>`).join('');
 const sw=f=>SH.map((s,i)=>s[0]===f?`<button data-s="${i}" style="${x(i)}"><i></i>${s[1]}</button>`:'').join('');
+const OF=Date.now()<Date.parse('2026-12-28T23:59:59+01:00');$('offre').hidden=!OF;
 const DV=Muse($('dc')),D=$('dlg');let s=1,l=3,m=null,q=3,shown='';
 const press=(b,i)=>[...b.children].forEach((e,j)=>e.setAttribute('aria-pressed',j===i));
 $('fa').innerHTML=Object.entries(F).map(([k,f])=>`<button data-d="${f.d}">${f.n}</button>`).join('');
 const paint=now=>{const e=!m,f=F[SH[s][0]];$('co').hidden=!e;$('lw').hidden=!e&&m.p.length<2;
- if(e){$('dn').textContent='Extensions '+SH[s][1];const u=SH[s][0]==='f';$('dp').innerHTML=f.p[l]+' CHF'+(u?'':'<small>(devis au salon)</small>');$('dd').textContent=`${f.n}, ${45+l*5} cm, 200 g, pose incluse`;$('db').href=u?C+'extensions-weft-medusa-weft-meches-incluses':'@DEV@';$('db').textContent=u?'Réserver mes extensions':'Prendre rendez-vous sur Instagram';$('df').textContent=(u?'Indique le numéro de ta teinte dans la réservation. Acompte de 270 € (environ 250 CHF), déduit du prix final.':'Pour les blonds et les ombrés, passe au salon faire ton devis sur place. Écris-moi avec le numéro de ta teinte.')+' 60 teintes disponibles au salon.';
+ if(e){$('dn').textContent='Extensions '+SH[s][1];const u=SH[s][0]==='f';$('dp').innerHTML=f.p[l]+' CHF'+(u?'':'<small>(devis au salon)</small>');$('dd').textContent=`${f.n}, ${45+l*5} cm, 200 g, pose incluse`;$('db').href=u?C+'extensions-weft-medusa-weft-meches-incluses':'@DEV@';$('db').textContent=u?'Réserver mes extensions':'Prendre rendez-vous sur Instagram';$('df').textContent=(u?'Indique le numéro de ta teinte dans la réservation. Acompte de 250 CHF (payé 270 € par carte), déduit du prix final.':'Pour les blonds et les ombrés, passe au salon faire ton devis sur place. Écris-moi avec le numéro de ta teinte.')+' 60 teintes disponibles au salon.';
   if($('ds').dataset.f!==SH[s][0]){$('ds').dataset.f=SH[s][0];$('ds').innerHTML=sw(SH[s][0])}[...$('ds').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));press($('fa'),Object.keys(F).indexOf(SH[s][0]));DV.tint(SH[s][2],SH[s][3]);DV.cut(.55+l/5*.302,now)}
- else{$('dn').textContent=m.n;$('dp').textContent=(m.p[q]??m.p[0])+' CHF';$('dd').textContent=m.t;$('db').href=C+m.u;$('db').textContent='Réserver ce rendez-vous';$('df').textContent='Acompte de 20 €, déduit du prix final.';DV.tint();DV.cut(m.p[1]?CUT[q]:CUT[3],now)}
+ else{$('dn').textContent=m.n;$('dp').textContent=(m.p[q]??m.p[0])+' CHF';$('dd').innerHTML=m.t+(OF&&m.u==='lissage'?'<br><span class="ofl">Offre du 20 au 28 décembre : 50 CHF déduits du prix affiché, le jour de ton rendez-vous.</span>':'');$('db').href=C+m.u;$('db').textContent='Réserver ce rendez-vous';$('df').textContent='Acompte de 20 CHF (payé 21 € par carte), déduit du prix final.';DV.tint();DV.cut(m.p[1]?CUT[q]:CUT[3],now)}
  const o=e?'e':'m';if($('lo').dataset.o!==o){$('lo').dataset.o=o;$('lo').innerHTML=e?[45,50,55,60,65,70].map((c,i)=>`<button data-l="${i}">${c} cm</button>`).join(''):L.map((n,i)=>`<button data-l="${i}">${n}<small>${H[i]}</small></button>`).join('')}press($('lo'),e?l:q);
  const k=e?'light':m.k;if(shown!==k){shown=k;DV.show(k,e?'ruby':m.z)}};
 const open=()=>{paint(1);DV.reset?.();if(!D.open)D.showModal();D.scrollTop=0};
@@ -141,4 +146,6 @@ document.onclick=e=>{const b=e.target.closest('button');if(e.target===D||b?.id==
 tr="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 200' preserveAspectRatio='none'%3E%3Cpath d='M12 0H28C29 22 38 34 38 78L36 196 32 192 28 199 24 194 20 200 16 194 12 199 8 192 4 196 2 78C2 34 11 22 12 0Z'/%3E%3C/svg%3E\") 0 0/100% 100%"
 sh=json.load(open(S+'sh.json'))
 for a,b in {'NU':uri(S+'nuancier.jpg','jpeg')+");--tr:"+tr[:-0 or None]+";--zz:url(",'FORM':form.replace('<div><h3>','<div class="pan"><h3>'),'RESA':resa,'CER':uri(S+'cerise.webp','webp'),'LOGC':uri(S+'logoC.webp','webp'),'DEV':'https://www.instagram.com/hairbysd/','IMG':json.dumps(IMG),'SH':json.dumps(sh),'MUSE':muse,'T':T,'LST':lst}.items():html=html.replace('@'+a+'@',b)
+for a,b in {"20 €, ou 270 € (environ 250 CHF) pour des extensions avec mèches.":"20 CHF (payé 21 € par carte), ou 250 CHF (payé 270 €) pour des extensions avec mèches.","7 jours sur 7, de 10 h à 22 h":"Sur rendez-vous, 7 jours sur 7, de 10 h à 22 h"}.items():
+ assert html.count(a)==1,a;html=html.replace(a,b)
 assert not re.search(r'@[A-Z]+@',html);open('index.html','w').write(html);print(len(html)//1024,'Ko')
