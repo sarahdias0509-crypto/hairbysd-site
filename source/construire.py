@@ -29,7 +29,7 @@ html='''<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--nu:url(@NU@);--ce:url(@CER@);--wall:#fdf7f2;--sand:#fae7e5;--gl:linear-gradient(105deg,#2b0610,#7c1230 24%,#b01c48 42%,#6a0f29 60%,#3a0815 78%,#8d1638);--wine:#5a0f22;--ink:#3a1219;--soft:#7a555a;--line:#ecc9c6;--d:Cinzel,Optima,Georgia,serif;--sc:'Pinyon Script','Snell Roundhand',cursive;--s:Figtree,"Helvetica Neue",Arial,sans-serif;--or:linear-gradient(100deg,#f3c3cb,#fbdfe3 22%,#f1bcc6 45%,#fadbe0 68%,#f0b9c3)}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:86px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:104px}
 main{overflow-x:clip}body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--s);overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--d);font-weight:400;text-wrap:balance}
@@ -88,6 +88,7 @@ details .in{background:none;overflow:visible;padding:0 0 28px}.in>p{color:var(--
 #formations{background:var(--sand)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,60px);margin:52px 0 48px}.duo>div{border-radius:26px;padding:clamp(24px,3.4vw,48px);background:var(--wall)}.duo p{margin-top:14px;color:var(--soft)}.duo .pp{font-size:20px;color:var(--wine)}
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,72px);margin:46px 0 72px}.st p{margin-top:10px;color:var(--soft)}
 .end{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,8vw,120px);border-top:1px solid var(--line);padding-top:48px}.end li{margin-top:12px;color:var(--soft)}.end .b{margin-top:32px}.end dt{font-size:15px;color:var(--soft)}.end dd{font:400 20px/1.35 var(--d);margin-bottom:18px}
+@keyframes ho{40%{transform:scale(1.07)}}@media(prefers-reduced-motion:no-preference){#extensions:target #s1 img{animation:ho .9s .35s ease-in-out}}
 /* fiche */
 dialog{width:min(1120px,calc(100vw - 20px));max-width:none;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);padding:0;border:9px solid;border-image:var(--or) 1;background:var(--wall);color:var(--ink);overflow:auto}
 dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
@@ -101,18 +102,18 @@ dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:min
 .tx .b{width:100%;margin:22px 0 10px}.fine{font-size:14px;color:var(--soft)}[hidden]{display:none!important}
 #x{position:absolute;z-index:4;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--sand);font-size:24px;cursor:pointer}
 @media(max-width:980px){.shop{grid-template-columns:1fr;padding-top:12px}.vit{margin-inline:10px}}
-@media(max-width:860px){nav a:not(.lg,.b){display:none}.duo,.st,.end{grid-template-columns:1fr}}
+@media(max-width:860px){html{scroll-padding-top:120px}nav{flex-wrap:wrap;gap:0;padding-block:8px 2px}nav .lg img{height:52px}nav .b{min-height:44px;padding:8px 22px}nav::before{content:"";order:1;flex:0 0 100%}nav a:not(.lg,.b){order:1;flex:1 1 auto;text-align:center;font-size:15px;font-weight:500;color:var(--wine);padding:10px 2px}.duo,.st,.end{grid-template-columns:1fr}}
 @media(max-width:680px){.wall{padding:24px 18px;text-align:center}.lg img{height:54px}.sign img{max-width:310px}.vit{padding:8px;margin-inline:0}.sh{padding-inline:4px}.sh.q{--n:2!important}.m span{width:calc(100% + 8px);margin-inline:-4px;font-size:14px}.m b{font-size:14px}.rail{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.rail::after{right:auto;width:1140px}.k{flex:0 0 37px}.k i{height:150px}
 .fi{grid-template-columns:1fr}.look{position:sticky;top:0;z-index:3;min-height:0;height:min(40vh,360px)}#x{position:fixed;top:24px;right:24px}.look::after{height:58px}.v{bottom:40px;height:calc(100% - 52px)}.tip{bottom:8px}.sw{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.sw{--sh:120px}.r dt{font-size:13px}.tx .ch button{flex:1 0 28%}}
 @media(prefers-reduced-motion:reduce){.door{display:none}.m img{transition:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<nav aria-label="Menu"><a class="lg" href="#accueil"><img src="@LOGC@" alt="Hair by SD, accueil" width="921" height="421"></a><a href="#extensions">Extensions</a><a href="#prestations">Tarifs</a><a href="#formations">Formations</a><a class="b" href="#reserver">Réserver</a></nav>
+<nav aria-label="Menu"><a class="lg" href="#accueil"><img src="@LOGC@" alt="Hair by SD, accueil" width="921" height="421"></a><a href="#extensions">Extensions</a><a href="#lissages">Lissages</a><a href="#prestations">Tarifs</a><a href="#formations">Formations</a><a class="b" href="#reserver">Réserver</a></nav>
 <main>
 <section class="shop" id="accueil"><div class="wall pan"><h1 class="sign"><img src="@LOGC@" alt="Hair by SD" width="921" height="421"></h1><h2>Extensions, lissages et soins botox à Genève</h2><p class="p">Touche un mannequin pour choisir ta couleur et ta longueur.</p><button class="b" id="go">Choisir mes extensions</button><a class="t" href="#prestations">Voir tous les tarifs</a></div>
-<div class="vit"><div class="in"><div class="sh" id="s1" style="--n:3;--h:clamp(150px,20vw,290px)"></div><div class="sh q" id="s2" style="--n:4;--h:clamp(150px,15vw,215px)"></div><div class="rail" id="rail" aria-label="Les 30 teintes d'extensions"></div></div><div class="door l"></div><div class="door r"></div></div></section>
+<div class="vit" id="extensions"><div class="in"><div class="sh" id="s1" style="--n:3;--h:clamp(150px,20vw,290px)"></div><div class="sh q" id="s2" style="--n:4;--h:clamp(150px,15vw,215px)"></div><div class="rail" id="rail" aria-label="Les 30 teintes d'extensions"></div></div><div class="door l"></div><div class="door r"></div></div></section>
 <section class="of" id="offre" hidden><div class="w"><h2 class="am" style="background:none;-webkit-text-fill-color:currentColor;margin-inline:auto">−50 CHF</h2><p class="sc">sur ton lissage</p><p class="p">Pour tout rendez-vous pris entre le 20 et le 28 décembre. Toute longueur, toute épaisseur, tout type de cheveux. Acompte obligatoire à la réservation.</p><a class="b" href="https://calendly.com/hairbysd-lissage-extension-geneve/lissage">Réserver mon lissage</a></div></section>
-<section class="soix" id="extensions"><div class="w"><img class="ce" src="@CER@" alt=""><h2 style="width:auto">60 teintes d'extensions</h2><p class="sc">disponibles sur place</p></div></section>
+<section class="soix"><div class="w"><img class="ce" src="@CER@" alt=""><h2 style="width:auto">60 teintes d'extensions</h2><p class="sc">disponibles sur place</p></div></section>
 <section id="prestations"><div class="w"><div class="menu"><h2>Tarifs</h2><p class="p">Prix en francs suisses. Courts : à la mâchoire. Mi-longs : aux épaules. Longs : à la poitrine. Extra-longs : sous la poitrine.</p><div class="list" id="list"></div></div></div></section>
 <section id="formations"><div class="w"><h2>Formations</h2>@FORM@<a class="b" href="https://www.instagram.com/hairbysd/">Choisir mes dates sur Instagram</a></div></section>
 <section id="reserver"><div class="w"><h2>Réserver</h2>@RESA@</section>
@@ -142,6 +143,8 @@ const open=()=>{paint(1);DV.reset?.();if(!D.open)D.showModal();D.scrollTop=0};
 document.onclick=e=>{const b=e.target.closest('button');if(e.target===D||b?.id==='x')return D.close();if(!b)return;const d=b.dataset;
  if(d.f){m=null;s=F[d.f].d;open()}else if(d.m){m=M[d.m];q=m.k==='spiruline'?2:3;open()}else if(d.s){m=null;s=+d.s;D.open?paint():open()}else if(d.d){s=+d.d;paint()}else if(d.l){m?q=+d.l:l=+d.l;paint()}else if(b.id==='go'){m=null;open()}};
 @T@@LST@
+const LI=$('list').querySelector('details');LI.id='lissages';const vl=()=>{if(location.hash==='#lissages'){LI.open=true;LI.scrollIntoView()}};addEventListener('hashchange',vl);vl();
+document.querySelector('nav a[href="#lissages"]').addEventListener('click',()=>LI.open=true);
 }</script></body></html>'''
 tr="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 200' preserveAspectRatio='none'%3E%3Cpath d='M12 0H28C29 22 38 34 38 78L36 196 32 192 28 199 24 194 20 200 16 194 12 199 8 192 4 196 2 78C2 34 11 22 12 0Z'/%3E%3C/svg%3E\") 0 0/100% 100%"
 sh=json.load(open(S+'sh.json'))
