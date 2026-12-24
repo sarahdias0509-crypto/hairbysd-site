@@ -111,7 +111,7 @@ dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:min
 <section id="prestations"><div class="w"><div class="menu"><h2>Tarifs</h2><p class="p">Prix en francs suisses. Courts : à la mâchoire. Mi-longs : aux épaules. Longs : à la poitrine. Extra-longs : sous la poitrine.</p><div class="list" id="list"></div></div></div></section>
 <section id="formations"><div class="w"><h2>Formations</h2>@FORM@<a class="b" href="https://www.instagram.com/hairbysd/">Choisir mes dates sur Instagram</a></div></section>
 <section id="shop"><div class="w"><h2>Shop</h2><p class="p">Les brosses Hair by SD, à retirer et à payer au salon.</p><div class="bro">
-<article><div class="bi"><img src="@BRA@" alt="Brosse rose avec le logo Hair by SD" loading="lazy"></div><h3>Brosse rose</h3><p class="pp">15 CHF</p><a class="b" href="https://www.instagram.com/hairbysd/">Commander sur Instagram</a></article>
+<article><div class="bi"><img src="@BRA@" alt="Brosse rose avec le logo Hair by SD" loading="lazy"><img src="@BRD@" alt="Brosse rose, côté picots" loading="lazy"></div><h3>Brosse rose</h3><p class="pp">15 CHF</p><a class="b" href="https://www.instagram.com/hairbysd/">Commander sur Instagram</a></article>
 <article><div class="bi"><img src="@BRB@" alt="Brosse noire avec le logo Hair by SD" loading="lazy"><img src="@BRC@" alt="Brosse noire, côté picots" loading="lazy"></div><h3>Brosse noire</h3><p class="pp">15 CHF</p><a class="b" href="https://www.instagram.com/hairbysd/">Commander sur Instagram</a></article>
 </div></div></section>
 <section id="reserver"><div class="w"><h2>Réserver</h2>@RESA@</section>
@@ -147,7 +147,7 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>vl(
 }</script></body></html>'''
 tr="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 200' preserveAspectRatio='none'%3E%3Cpath d='M12 0H28C29 22 38 34 38 78L36 196 32 192 28 199 24 194 20 200 16 194 12 199 8 192 4 196 2 78C2 34 11 22 12 0Z'/%3E%3C/svg%3E\") 0 0/100% 100%"
 sh=json.load(open(S+'sh.json'))
-for a,b in {'NU':uri(S+'nuancier.jpg','jpeg')+");--tr:"+tr[:-0 or None]+";--zz:url(",'FORM':form.replace('<div><h3>','<div class="pan"><h3>'),'RESA':resa,'CER':uri(S+'cerise.webp','webp'),'LOGC':uri(S+'logoC.webp','webp'),'BRA':uri(S+'brosse-rose.webp','webp'),'BRB':uri(S+'brosse-noire.webp','webp'),'BRC':uri(S+'brosse-noire-picots.webp','webp'),'DEV':'https://www.instagram.com/hairbysd/','IMG':json.dumps(IMG),'SH':json.dumps(sh),'MUSE':muse,'T':T,'LST':lst}.items():html=html.replace('@'+a+'@',b)
+for a,b in {'NU':uri(S+'nuancier.jpg','jpeg')+");--tr:"+tr[:-0 or None]+";--zz:url(",'FORM':form.replace('<div><h3>','<div class="pan"><h3>'),'RESA':resa,'CER':uri(S+'cerise.webp','webp'),'LOGC':uri(S+'logoC.webp','webp'),'BRA':uri(S+'brosse-rose.webp','webp'),'BRD':uri(S+'brosse-rose-picots.webp','webp'),'BRB':uri(S+'brosse-noire.webp','webp'),'BRC':uri(S+'brosse-noire-picots.webp','webp'),'DEV':'https://www.instagram.com/hairbysd/','IMG':json.dumps(IMG),'SH':json.dumps(sh),'MUSE':muse,'T':T,'LST':lst}.items():html=html.replace('@'+a+'@',b)
 for a,b in {"20 €, ou 270 € (environ 250 CHF) pour des extensions avec mèches.":"20 CHF (payé 21 € par carte), ou 250 CHF (payé 270 €) pour des extensions avec mèches.","7 jours sur 7, de 10 h à 22 h":"Sur rendez-vous, 7 jours sur 7, de 10 h à 22 h"}.items():
  assert html.count(a)==1,a;html=html.replace(a,b)
 assert not re.search(r'@[A-Z]+@',html);open('index.html','w').write(html);print(len(html)//1024,'Ko')
