@@ -79,6 +79,8 @@ details .in{background:none;overflow:visible;padding:0 0 28px}.in>p{color:var(--
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,72px);margin:46px 0 72px}.st p{margin-top:10px;color:var(--soft)}
 .end{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,8vw,120px);border-top:1px solid var(--line);padding-top:48px}.end li{margin-top:12px;color:var(--soft)}.end .b{margin-top:32px}.end dt{font-size:15px;color:var(--soft)}.end dd{font:400 20px/1.35 var(--d);margin-bottom:18px}
 @keyframes ho{40%{transform:scale(1.07)}}@media(prefers-reduced-motion:no-preference){#extensions:target #s1 img{animation:ho .9s .35s ease-in-out}}
+/* shop */
+.bro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:44px}#shop .w>.p{margin-top:12px}.bro article{text-align:center}.bi{display:flex;justify-content:center;align-items:center;gap:7%;height:clamp(340px,40vw,500px);padding:30px 16px;border-radius:26px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#fffaf6,transparent),linear-gradient(#fff0eb,#f1c9c4)}.bi img{height:100%;width:auto;filter:drop-shadow(10px 12px 9px #8a3d4a4d)}.bro h3{margin-top:22px;font-size:24px;font-weight:600;color:var(--wine)}.bro .pp{font-size:21px;font-weight:500;margin:4px 0 16px}
 /* fiche */
 dialog{width:min(1120px,calc(100vw - 20px));max-width:none;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);padding:0;border:9px solid;border-image:var(--or) 1;background:var(--wall);color:var(--ink);overflow:auto}
 dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
@@ -93,12 +95,14 @@ dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:min
 #x{position:absolute;z-index:4;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--sand);font-size:24px;cursor:pointer}
 @media(max-width:980px){.shop{grid-template-columns:1fr;padding-top:12px}.vit{margin-inline:10px}}
 @media(max-width:860px){html{scroll-padding-top:120px}nav{flex-wrap:wrap;gap:0;padding:8px 12px 2px}nav .lg img{height:52px}nav .b{min-height:44px;padding:8px 22px}nav::before{content:"";order:1;flex:0 0 100%}nav a:not(.lg,.b){order:1;flex:1 1 auto;text-align:center;font-size:clamp(12px,3.6vw,15px);font-weight:500;color:var(--wine);padding:12px 0}.duo,.st,.end{grid-template-columns:1fr}}
+@media(max-width:680px){.bro{grid-template-columns:1fr;gap:44px}.bi{height:400px}}
+@media(max-width:560px){html{scroll-padding-top:138px}nav{padding-bottom:6px}nav a:not(.lg,.b){flex:0 0 33.33%;font-size:15px;padding:7px 0}}
 @media(max-width:680px){.wall{padding:24px 18px;text-align:center}.lg img{height:54px}.sign img{max-width:310px}.vit{padding:8px;margin-inline:0}.sh{padding-inline:4px}.sh.q{--n:2!important}.m span{width:calc(100% + 8px);margin-inline:-4px;font-size:14px}.m b{font-size:14px}.rail{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.rail::after{right:auto;width:1140px}.k{flex:0 0 37px}.k i{height:150px}
 .fi{grid-template-columns:1fr}.look{position:sticky;top:0;z-index:3;min-height:0;height:min(40vh,360px)}#x{position:fixed;top:24px;right:24px}.look::after{height:58px}.v{bottom:40px;height:calc(100% - 52px)}.tip{bottom:8px}.sw{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.sw{--sh:120px}.r dt{font-size:13px}.tx .ch button{flex:1 0 28%}}
 @media(prefers-reduced-motion:reduce){.door{display:none}.m img{transition:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<nav aria-label="Menu"><a class="lg" href="#accueil"><img src="@LOGC@" alt="Hair by SD, accueil" width="921" height="421"></a><a href="#extensions">Extensions</a><a href="#lissages">Lissages</a><a href="#botox">Soins botox</a><a href="#couleurs">Couleurs</a><a href="#formations">Formations</a><a class="b" href="#reserver">Réserver</a></nav>
+<nav aria-label="Menu"><a class="lg" href="#accueil"><img src="@LOGC@" alt="Hair by SD, accueil" width="921" height="421"></a><a href="#extensions">Extensions</a><a href="#lissages">Lissages</a><a href="#botox">Soins botox</a><a href="#couleurs">Couleurs</a><a href="#formations">Formations</a><a href="#shop">Shop</a><a class="b" href="#reserver">Réserver</a></nav>
 <main>
 <section class="shop" id="accueil"><div class="wall pan"><h1 class="sign"><img src="@LOGC@" alt="Hair by SD" width="921" height="421"></h1><h2>Extensions, lissages et soins botox à Genève</h2><p class="p">Touche un mannequin pour choisir ta couleur et ta longueur.</p><button class="b" id="go">Choisir mes extensions</button><a class="t" href="#prestations">Voir tous les tarifs</a></div>
 <div class="vit" id="extensions"><div class="in"><div class="sh" id="s1" style="--n:3;--h:clamp(150px,20vw,290px)"></div><div class="sh q" id="s2" style="--n:4;--h:clamp(150px,15vw,215px)"></div><div class="rail" id="rail" aria-label="Les 30 teintes d'extensions"></div></div><div class="door l"></div><div class="door r"></div></div></section>
@@ -106,6 +110,10 @@ dialog::backdrop{background:#3a1219b3}.fi{display:grid;grid-template-columns:min
 <section class="soix"><div class="w"><img class="ce" src="@CER@" alt=""><h2 style="width:auto">60 teintes d'extensions</h2><p class="sc">disponibles sur place</p></div></section>
 <section id="prestations"><div class="w"><div class="menu"><h2>Tarifs</h2><p class="p">Prix en francs suisses. Courts : à la mâchoire. Mi-longs : aux épaules. Longs : à la poitrine. Extra-longs : sous la poitrine.</p><div class="list" id="list"></div></div></div></section>
 <section id="formations"><div class="w"><h2>Formations</h2>@FORM@<a class="b" href="https://www.instagram.com/hairbysd/">Choisir mes dates sur Instagram</a></div></section>
+<section id="shop"><div class="w"><h2>Shop</h2><p class="p">Les brosses Hair by SD, à retirer et à payer au salon.</p><div class="bro">
+<article><div class="bi"><img src="@BRA@" alt="Brosse rose avec le logo Hair by SD" loading="lazy"></div><h3>Brosse rose</h3><p class="pp">15 CHF</p><a class="b" href="https://www.instagram.com/hairbysd/">Commander sur Instagram</a></article>
+<article><div class="bi"><img src="@BRB@" alt="Brosse noire avec le logo Hair by SD" loading="lazy"><img src="@BRC@" alt="Brosse noire, côté picots" loading="lazy"></div><h3>Brosse noire</h3><p class="pp">15 CHF</p><a class="b" href="https://www.instagram.com/hairbysd/">Commander sur Instagram</a></article>
+</div></div></section>
 <section id="reserver"><div class="w"><h2>Réserver</h2>@RESA@</section>
 </main>
 <dialog id="dlg" aria-labelledby="dn"><button id="x" aria-label="Fermer">×</button><div class="fi"><div class="look"><canvas class="v" id="dc" role="img" aria-label="Mannequin avec la couleur et la longueur choisies"></canvas><span class="tip">Glisse pour la faire pivoter</span></div><div class="tx"><h2 id="dn"></h2><div aria-live="polite"><p class="pr" id="dp"></p><p id="dd"></p></div><div id="co"><p class="lab">Couleur</p><div class="ch" id="fa"></div><div class="sw" id="ds"></div></div><div id="lw"><p class="lab" id="ll">Longueur</p><div class="ch" id="lo"></div></div><a class="b" id="db"></a><p class="fine" id="df"></p></div></div></dialog>
@@ -139,7 +147,7 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>vl(
 }</script></body></html>'''
 tr="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 200' preserveAspectRatio='none'%3E%3Cpath d='M12 0H28C29 22 38 34 38 78L36 196 32 192 28 199 24 194 20 200 16 194 12 199 8 192 4 196 2 78C2 34 11 22 12 0Z'/%3E%3C/svg%3E\") 0 0/100% 100%"
 sh=json.load(open(S+'sh.json'))
-for a,b in {'NU':uri(S+'nuancier.jpg','jpeg')+");--tr:"+tr[:-0 or None]+";--zz:url(",'FORM':form.replace('<div><h3>','<div class="pan"><h3>'),'RESA':resa,'CER':uri(S+'cerise.webp','webp'),'LOGC':uri(S+'logoC.webp','webp'),'DEV':'https://www.instagram.com/hairbysd/','IMG':json.dumps(IMG),'SH':json.dumps(sh),'MUSE':muse,'T':T,'LST':lst}.items():html=html.replace('@'+a+'@',b)
+for a,b in {'NU':uri(S+'nuancier.jpg','jpeg')+");--tr:"+tr[:-0 or None]+";--zz:url(",'FORM':form.replace('<div><h3>','<div class="pan"><h3>'),'RESA':resa,'CER':uri(S+'cerise.webp','webp'),'LOGC':uri(S+'logoC.webp','webp'),'BRA':uri(S+'brosse-rose.webp','webp'),'BRB':uri(S+'brosse-noire.webp','webp'),'BRC':uri(S+'brosse-noire-picots.webp','webp'),'DEV':'https://www.instagram.com/hairbysd/','IMG':json.dumps(IMG),'SH':json.dumps(sh),'MUSE':muse,'T':T,'LST':lst}.items():html=html.replace('@'+a+'@',b)
 for a,b in {"20 €, ou 270 € (environ 250 CHF) pour des extensions avec mèches.":"20 CHF (payé 21 € par carte), ou 250 CHF (payé 270 €) pour des extensions avec mèches.","7 jours sur 7, de 10 h à 22 h":"Sur rendez-vous, 7 jours sur 7, de 10 h à 22 h"}.items():
  assert html.count(a)==1,a;html=html.replace(a,b)
 assert not re.search(r'@[A-Z]+@',html);open('index.html','w').write(html);print(len(html)//1024,'Ko')
