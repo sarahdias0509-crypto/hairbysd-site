@@ -144,7 +144,7 @@ const press=(b,i)=>[...b.children].forEach((e,j)=>e.setAttribute('aria-pressed',
 // ponytails et clips : prix de vente en CHF pour 150 g, par longueur
 const PL=[45,50,55,60,65,70,80],PX={f:[335,340,360,375,395,410,460],c:[360,365,385,405,420,435,515],b:[365,370,390,415,425,440,525]};
 document.querySelectorAll('.pd').forEach(d=>{const Q=s=>d.querySelector(s),c=Q('.pc'),g=Q('.pl');let i=0,j=3;g.innerHTML=PL.map(n=>`<button type="button">${n} cm</button>`).join('');
- const go=()=>{const b=c.children[i],k=b.dataset.k;press(c,i);press(g,j);Q('.pv>img').src=SHOP[k];Q('.pv>img').alt=d.dataset.n+', '+b.textContent.toLowerCase();const z=Q('.st'),v=SHOP[k.replace('clips-','clips-set-')];z.hidden=!v||v===SHOP[k];if(!z.hidden)z.src=v;Q('.pp').textContent=PX[b.dataset.g][j]+' CHF'};
+ const go=()=>{const b=c.children[i],k=b.dataset.k;press(c,i);press(g,j);Q('.pv>img').src=SHOP[k];Q('.pv>img').alt=d.dataset.n+', '+b.textContent.toLowerCase()+(k[0]==='p'?', vue de dos':'');const z=Q('.st'),v=SHOP[k.replace('clips-','clips-set-')];z.hidden=!v||v===SHOP[k];if(!z.hidden)z.src=v;Q('.pp').textContent=PX[b.dataset.g][j]+' CHF'};
  [...c.children].forEach((b,n)=>b.onclick=()=>{i=n;go()});[...g.children].forEach((b,n)=>b.onclick=()=>{j=n;go()});go()});
 $('fa').innerHTML=Object.entries(F).map(([k,f])=>`<button data-d="${f.d}">${f.n}</button>`).join('');
 const paint=now=>{const e=!m,f=F[SH[s][0]];$('co').hidden=!e;$('lw').hidden=!e&&m.p.length<2;
